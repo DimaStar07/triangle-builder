@@ -71,7 +71,7 @@ function draw(){
   var R=a*b*c/(4*S), r=S/p;
   st.innerHTML='Углы: ∠A = <b>'+angA.toFixed(1)+'°</b>, ∠B = <b>'+angB.toFixed(1)+'°</b>, ∠C = <b>'+angC.toFixed(1)+'°</b> · сумма = <b>'+(angA+angB+angC).toFixed(1)+'°</b><br>Площадь (Герон) = <b>'+S.toFixed(2)+'</b> · периметр = <b>'+(a+b+c).toFixed(1)+'</b><br>Радиус описанной R = <b>'+R.toFixed(2)+'</b> · вписанной r = <b>'+r.toFixed(2)+'</b><br>Построение: C — пересечение окружностей радиуса b из A и радиуса a из B; x = (b²+c²−a²)/(2c) = <b>'+x.toFixed(2)+'</b>.';
 }
-[s a,sb,sc].forEach?0:0;
+
 sa.oninput=draw;sb.oninput=draw;sc.oninput=draw;draw();
 
 var FACTS=[
