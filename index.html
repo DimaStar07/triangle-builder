@@ -1,0 +1,103 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Треугольник по трём сторонам — картинкой</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}main{max-width:950px;margin:0 auto;padding:18px}button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:8px 14px}button:hover{border-color:#B8471C;color:#B8471C}button.on{background:#17262D;color:#fff;border-color:#17262D}canvas{max-width:100%;border-radius:12px;background:#fff;border:1px solid #E4E0D6}input[type=range]{width:100%}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid #E4E0D6;border-radius:14px;padding:16px}
+.ctrl{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:8px 0}
+.val{font-weight:600;min-width:34px;text-align:right}
+.stat{font-size:14px;background:#f4f2ec;border-radius:10px;padding:10px 12px;margin-top:10px;line-height:1.6}.stat b{color:#17697F}
+.err{font-size:14px;background:#fbeee7;color:#8a3413;border-radius:10px;padding:10px 12px;margin-top:10px;display:none}
+.facts{margin-top:30px}.fact{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:14px;margin:10px 0}
+.fact .q{font-size:15px}.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.fact .verdict{display:none;font-size:14px;margin-top:10px;background:#f4f2ec;border-radius:10px;padding:10px 12px}
+.fact .verdict.show{display:block}
+.ok{color:#2E7D5B}.bad{color:#B8471C}
+</style></head><body><header><h1>Треугольник по трём сторонам — прямо картинкой</h1><div class="sub">Двигай стороны — треугольник строится точно геометрически. Ниже — «факты, которые кажутся истинными».</div></header>
+<main>
+<div class="wrap">
+<div class="panel">
+<canvas id="cv" width="520" height="420"></canvas>
+</div>
+<div class="panel">
+<div class="ctrl"><span>a (BC)</span><input type="range" id="sa" min="0.5" max="12" step="0.1" value="5"><span class="val" id="va">5</span></div>
+<div class="ctrl"><span>b (AC)</span><input type="range" id="sb" min="0.5" max="12" step="0.1" value="6"><span class="val" id="vb">6</span></div>
+<div class="ctrl"><span>c (AB)</span><input type="range" id="sc" min="0.5" max="12" step="0.1" value="7"><span class="val" id="vc">7</span></div>
+<div class="stat" id="stat"></div>
+<div class="err" id="err"></div>
+</div>
+</div>
+<div class="facts"><h2 style="font-size:20px;margin:24px 0 4px">Факты, которые кажутся истинными</h2><div class="sub" style="margin-bottom:8px">Верю / не верю — потом проверим числом.</div><div id="facts"></div></div>
+</main>
+<script>
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var sa=document.getElementById('sa'),sb=document.getElementById('sb'),sc=document.getElementById('sc');
+function draw(){
+  var a=+sa.value,b=+sb.value,c=+sc.value;
+  document.getElementById('va').textContent=a.toFixed(1);document.getElementById('vb').textContent=b.toFixed(1);document.getElementById('vc').textContent=c.toFixed(1);
+  ctx.clearRect(0,0,520,420);ctx.fillStyle='#fff';ctx.fillRect(0,0,520,420);
+  var err=document.getElementById('err'),st=document.getElementById('stat');
+  // существование: a+b>c, a+c>b, b+c>a
+  var ok1=a+b>c+1e-9, ok2=a+c>b+1e-9, ok3=b+c>a+1e-9;
+  if(!(ok1&&ok2&&ok3)){
+    err.style.display='block';
+    var why=[];if(!ok1)why.push(a+' + '+b+' = '+(a+b).toFixed(1)+' ≤ '+c);if(!ok2)why.push(a+' + '+c+' = '+(a+c).toFixed(1)+' ≤ '+b);if(!ok3)why.push(b+' + '+c+' = '+(b+c).toFixed(1)+' ≤ '+a);
+    err.textContent='Треугольника с такими сторонами нет: нарушено неравенство треугольника ('+why.join('; ')+'). Дуги окружностей не пересекаются.';
+    st.innerHTML='Неравенство треугольника: каждая сторона меньше суммы двух других — не выполнено.';
+    return;
+  }
+  err.style.display='none';
+  // координаты: A=(0,0), B=(c,0), C=(x,y)
+  var x=(b*b+c*c-a*a)/(2*c), y2=b*b-x*x, y=Math.sqrt(Math.max(0,y2));
+  var scale=Math.min(420/(c+1),340/Math.max(y,1)); scale=Math.min(scale,46);
+  var ox=260-c*scale/2, oy=330;
+  function X(v){return ox+v*scale;} function Y(v){return oy-v*scale;}
+  var A=[X(0),Y(0)],B=[X(c),Y(0)],C=[X(x),Y(y)];
+  // дуги
+  ctx.beginPath();ctx.arc(A[0],A[1],b*scale,0,7);ctx.strokeStyle='#e3d8c8';ctx.lineWidth=1;ctx.setLineDash([4,4]);ctx.stroke();
+  ctx.beginPath();ctx.arc(B[0],B[1],a*scale,0,7);ctx.stroke();ctx.setLineDash([]);
+  // треугольник
+  ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.lineTo(C[0],C[1]);ctx.closePath();
+  ctx.fillStyle='rgba(184,71,28,.10)';ctx.fill();ctx.strokeStyle='#B8471C';ctx.lineWidth=2.5;ctx.stroke();
+  // точки
+  [[A,'A'],[B,'B'],[C,'C']].forEach(function(p){ctx.beginPath();ctx.arc(p[0][0],p[0][1],4,0,7);ctx.fillStyle='#17262D';ctx.fill();ctx.fillStyle='#17262D';ctx.font='15px system-ui';ctx.fillText(p[1],p[0][0]+(p[1]==='B'?8:-14),p[0][1]+(p[1]==='C'?-10:18));});
+  // подписи сторон
+  function mid(p,q){return [(p[0]+q[0])/2,(p[1]+q[1])/2];}
+  var mBC=mid(B,C),mCA=mid(C,A),mAB=mid(A,B);
+  ctx.font='14px system-ui';ctx.fillStyle='#17697F';
+  ctx.fillText('a='+a, mBC[0]+6,mBC[1]);ctx.fillText('b='+b, mCA[0]-30,mCA[1]-4);ctx.fillText('c='+c, mAB[0]-8,mAB[1]+18);
+  // углы
+  var angA=Math.acos((b*b+c*c-a*a)/(2*b*c))*180/Math.PI;
+  var angB=Math.acos((a*a+c*c-b*b)/(2*a*c))*180/Math.PI;
+  var angC=180-angA-angB;
+  var p=(a+b+c)/2, S=Math.sqrt(p*(p-a)*(p-b)*(p-c));
+  var R=a*b*c/(4*S), r=S/p;
+  st.innerHTML='Углы: ∠A = <b>'+angA.toFixed(1)+'°</b>, ∠B = <b>'+angB.toFixed(1)+'°</b>, ∠C = <b>'+angC.toFixed(1)+'°</b> · сумма = <b>'+(angA+angB+angC).toFixed(1)+'°</b><br>Площадь (Герон) = <b>'+S.toFixed(2)+'</b> · периметр = <b>'+(a+b+c).toFixed(1)+'</b><br>Радиус описанной R = <b>'+R.toFixed(2)+'</b> · вписанной r = <b>'+r.toFixed(2)+'</b><br>Построение: C — пересечение окружностей радиуса b из A и радиуса a из B; x = (b²+c²−a²)/(2c) = <b>'+x.toFixed(2)+'</b>.';
+}
+[s a,sb,sc].forEach?0:0;
+sa.oninput=draw;sb.oninput=draw;sc.oninput=draw;draw();
+
+var FACTS=[
+ {q:'Если два угла треугольника равны, то равны и стороны, лежащие против них.',ok:true,why:'Верно: против равных углов лежат равные стороны. Это тот же признак равнобедренного треугольника. Проверка: треугольник 5-5-6 — углы при основании ∠A и ∠B равны.',demo:'a=b ↔ ∠A=∠B'},
+ {q:'Медиана, проведённая к гипотенузе, всегда равна половине этой гипотенузы.',ok:true,why:'Верно, но именно к гипотенузе: в прямоугольном треугольнике середина гипотенузы равноудалена от всех трёх вершин. В не-прямоугольном это не так (для 5-6-7 медиана к 7 ≈ 4.95, а половина 7 = 3.5).',demo:'6-8-10: медиана к 10 = 5 = 10/2'},
+ {q:'Любая медиана треугольника равна половине стороны, к которой проведена.',ok:false,why:'Ложно. Только в прямоугольном — и только для гипотенузы. Контрпример: треуг. 4-4-6, медиана к стороне 6: по Пифагору √(16−9)=√7 ≈ 2.65, а 6/2 = 3.',demo:'4-4-6: m=√7≈2.65 ≠ 3'},
+ {q:'Сумма двух любых сторон треугольника больше третьей стороны.',ok:true,why:'Верно — это неравенство треугольника, необходимое и достаточное условие существования треугольника с данными сторонами.',demo:'всегда: a+b>c, a+c>b, b+c>a'},
+ {q:'Чем больше площадь треугольника, тем больше его периметр.',ok:false,why:'Ложно. Контрпример: равносторонний со стороной 10 — S≈43.3, P=30; прямоугольный с катетами 20 и 2 — S=20, P≈42.2. Площадь меньше, а периметр больше. (Сравнивать «больше площадь — больше периметр» можно только в одном направлении при подобии.)',demo:'равност. 10: S≈43.3,P=30; пр. 20×2: S=20,P≈42.2'},
+ {q:'Если все углы треугольника различны, то и все стороны различны.',ok:true,why:'Верно: если бы две стороны были равны, против них лежали бы равные углы — противоречие с тем, что углы различны.',demo:'равные стороны ↔ равные углы'},
+ {q:'Треугольник со сторонами 2, 3, 4 — прямоугольный.',ok:false,why:'Ложно. Проверим по теореме Пифагора: 2²+3²=4+9=13 ≠ 16=4². Значит не прямоугольный; углы: cos против 4 = (4+9−16)/(12) = −3/12 = −0.25, угол ≈104.5° (тупоугольный).',demo:'2²+3²=13 ≠ 16'},
+ {q:'√(a²+b²) = a + b при любых положительных a и b.',ok:false,why:'Ложно. Контрпример: a=b=3: √18 ≈ 4.24, а 3+3=6. Равенство было бы только при ab=0. На самом деле √(a²+b²) < a+b.',demo:'3,3: √18≈4.24 ≠ 6'},
+ {q:'В равнобедренном треугольнике биссектриса, проведённая к основанию, является и медианой, и высотой.',ok:true,why:'Верно: основания равных треугольников (половинки) равны → медиана; углы в точке на основании смежные и равные → по 90° → высота.',demo:'5-5-6: биссектриса к 6 делит её на 3+3 и перпендикулярна'},
+ {q:'Если треугольник имеет площадь 6 и стороны 3 и 4, то угол между ними — 90°.',ok:false,why:'Почти: S = ½·3·4·sin C = 6·sin C. Площадь 6 даёт sin C = 1 → C = 90° — на самом деле ВЕРНО. (Ловушка: ½·3·4=6, а S=6·sinC ≤ 6, значит sinC=1.)',demo:'S=½ab·sinC=6·sinC=6 → sinC=1 → C=90°'}
+];
+var fEl=document.getElementById('facts');
+FACTS.forEach(function(f,i){
+  var d=document.createElement('div');d.className='fact';
+  d.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+f.q+'</div><div class="row"><button class="yes">Верю</button><button class="no">Не верю</button></div><div class="verdict"></div>';
+  var v=d.querySelector('.verdict');
+  d.querySelector('.yes').onclick=function(){show(f,true,v);};
+  d.querySelector('.no').onclick=function(){show(f,false,v);};
+  fEl.appendChild(d);
+});
+function show(f,guess,v){
+  var correct=(guess===f.ok);
+  v.classList.add('show');
+  v.innerHTML='<b class="'+(correct?'ok':'bad')+'">'+(correct?'Верно угадал!':'Мимо.')+'</b> Правильный ответ: <b>'+(f.ok?'верно':'ложно')+'</b>.<br>'+f.why+'<br><span style="color:#17697F">Проверка: '+f.demo+'</span>';
+}
+</script></body></html>
