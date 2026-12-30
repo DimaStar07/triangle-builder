@@ -1,24 +1,24 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Построение треугольника</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}
-header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Построение треугольника</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0a0e1a;color:#e2e8f0}
+header{padding:26px 20px 12px;border-bottom:1px solid #334155}h1{margin:0 0 6px;font-size:26px}.sub{color:#94a3b8;font-size:14px}
 main{max-width:940px;margin:0 auto;padding:18px}
-h2{font-size:20px;margin:24px 0 10px;color:#17697F}
+h2{font-size:20px;margin:24px 0 10px;color:#60a5fa}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:7px 12px}
-button:hover{border-color:#B8471C;color:#B8471C}button.on{background:#17262D;color:#fff;border-color:#17262D}
-.card{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:14px;margin-bottom:10px}
-.n{font-size:13px;color:#5b6b73}
+button{font:inherit;cursor:pointer;border:1px solid #334155;background:#141b2d;border-radius:10px;padding:7px 12px}
+button:hover{border-color:#60a5fa;color:#60a5fa}button.on{background:#e2e8f0;color:#fff;border-color:#e2e8f0}
+.card{background:#141b2d;border:1px solid #334155;border-radius:12px;padding:14px;margin-bottom:10px}
+.n{font-size:13px;color:#94a3b8}
 .q{font-size:15px;margin-bottom:8px}
 .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.opts button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:7px 12px}
-.opts button:hover{border-color:#B8471C;color:#B8471C}
+.opts button{font:inherit;cursor:pointer;border:1px solid #334155;background:#141b2d;border-radius:10px;padding:7px 12px}
+.opts button:hover{border-color:#60a5fa;color:#60a5fa}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin:10px 0}
 input[type=range]{width:180px}
-canvas{display:block;margin:0 auto;background:#fff;border:1px solid #E4E0D6;border-radius:12px}
-input{font:inherit;padding:8px 10px;border:1px solid #E4E0D6;border-radius:10px;background:#fff}
-.fb{font-size:14px;margin-top:8px;display:none;background:#f4f2ec;border-radius:8px;padding:8px 10px}.fb.show{display:block}
-.ok{color:#2E7D5B;font-weight:600}.bad{color:#B8471C;font-weight:600}
-.score{font-size:14px;color:#5b6b73;margin:6px 0 12px}.score b{color:#17262D}
-.bar{height:8px;background:#E4E0D6;border-radius:4px;margin:8px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:#2E7D5B;width:0%;transition:width .3s}</style></head>
+canvas{display:block;margin:0 auto;background:#141b2d;border:1px solid #334155;border-radius:12px}
+input{font:inherit;padding:8px 10px;border:1px solid #334155;border-radius:10px;background:#141b2d}
+.fb{font-size:14px;margin-top:8px;display:none;background:#1e293b;border-radius:8px;padding:8px 10px}.fb.show{display:block}
+.ok{color:#4ade80;font-weight:600}.bad{color:#60a5fa;font-weight:600}
+.score{font-size:14px;color:#94a3b8;margin:6px 0 12px}.score b{color:#e2e8f0}
+.bar{height:8px;background:#334155;border-radius:4px;margin:8px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:#4ade80;width:0%;transition:width .3s}h1{background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}</style></head>
 <body><header><h1>Построение треугольника</h1><div class="sub">По трём сторонам, по двум сторонам и углу — 18 задач.</div></header>
 <main><div class="tabs" id="tabs"></div><div id="content"></div></main>
 <script>
@@ -41,9 +41,9 @@ function render(){renderTabs();var c=content;c.innerHTML='';
    var okTriangle=(a+b>cc&&a+cc>b&&b+cc>a);
    var area=0;
    if(okTriangle){var s=(a+b+cc)/2;area=Math.sqrt(s*(s-a)*(s-b)*(s-cc));}
-   document.getElementById('tinfo').innerHTML=okTriangle?('Можно построить. Площадь = '+area.toFixed(2)):'<span style="color:#B8471C">Треугольник не существует (неравенство треугольника)</span>';
+   document.getElementById('tinfo').innerHTML=okTriangle?('Можно построить. Площадь = '+area.toFixed(2)):'<span style="color:#60a5fa">Треугольник не существует (неравенство треугольника)</span>';
    ctx.clearRect(0,0,W,H);
-   if(!okTriangle){ctx.fillStyle='#B8471C';ctx.font='16px sans-serif';ctx.fillText('Неравенство треугольника не выполнено',60,190);return;}
+   if(!okTriangle){ctx.fillStyle='#60a5fa';ctx.font='16px sans-serif';ctx.fillText('Неравенство треугольника не выполнено',60,190);return;}
    //размещение: a — основание
    var scale=38,x0=80,y0=300;
    var ax=x0,ay=y0,bx=x0+a*scale,by=y0;
@@ -52,9 +52,9 @@ function render(){renderTabs();var c=content;c.innerHTML='';
    cosB=Math.max(-1,Math.min(1,cosB));
    var angB=Math.acos(cosB);
    var cx=x0+cc*Math.cos(angB)*scale,cy=y0-cc*Math.sin(angB)*scale;
-   ctx.strokeStyle='#17697F';ctx.lineWidth=2.5;
+   ctx.strokeStyle='#60a5fa';ctx.lineWidth=2.5;
    ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.lineTo(cx,cy);ctx.closePath();ctx.stroke();
-   ctx.fillStyle='#17262D';ctx.font='14px sans-serif';
+   ctx.fillStyle='#e2e8f0';ctx.font='14px sans-serif';
    ctx.fillText('a='+a,(ax+bx)/2-14,ay+20);
    ctx.fillText('c='+cc,(ax+cx)/2-30,(ay+cy)/2);
    ctx.fillText('b='+b,(bx+cx)/2+10,(by+cy)/2);
